@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Лаборатория элементов</title>
+  <meta name="description" content="Интерактивная таблица Менделеева: все 118 элементов простыми словами, для детей и взрослых.">
+  <meta name="theme-color" content="#10212b">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffd166'/%3E%3Cpath d='M13 6h6M14 6v8L8 25h16l-6-11V6' fill='none' stroke='%2310212b' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Лаборатория элементов</h1>
+    <p>Всё вокруг собрано из 118 видов крошечных деталек. Нажми на любую клетку таблицы и узнай, что это за деталька и где она прячется.</p>
+    <a class="jump" href="#table-title">Сразу к таблице</a>
+  </header>
+
+  <main>
+    <section class="guide" aria-labelledby="guide-title">
+      <h2 id="guide-title">Как читать таблицу</h2>
+      <div class="guide-body">
+        <div class="sample" aria-hidden="true">
+          <span class="sample-number">2</span>
+          <span class="sample-symbol">He</span>
+          <span class="sample-name">Гелий</span>
+        </div>
+        <div class="guide-intro">
+          <p><b>Атом</b> — крошечная частичка, из которых состоит всё: ты, стол и воздух. <b>Элемент</b> — это один вид атомов, как один вид деталек в конструкторе.</p>
+          <p>Вот клетка <b>гелия</b>. Это газ без цвета и запаха. Он легче воздуха, поэтому шарики с ним улетают вверх. Число 2 — его номер, а He — короткое имя, которое понимают учёные всего мира.</p>
+        </div>
+      </div>
+      <dl class="terms">
+        <div>
+          <dt>Атомная масса</dt>
+          <dd>Насколько тяжёлый один атом. У водорода она около 1, у гелия около 4: гелий в 4 раза тяжелее.</dd>
+        </div>
+        <div>
+          <dt>Группа</dt>
+          <dd>Номер столбца, сверху вниз. В одном столбце часто стоят элементы с похожим характером, как родственники.</dd>
+        </div>
+        <div>
+          <dt>Период</dt>
+          <dd>Номер ряда, слева направо. Он показывает, сколько слоёв у атома. Слои похожи на слои луковицы.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="table-title">
+      <h2 id="table-title">Таблица Менделеева</h2>
+      <p class="swipe-hint">Таблица широкая: листай её пальцем вбок.</p>
+      <p id="status" class="status" role="status">Загружаю элементы…</p>
+      <noscript><p class="status">Чтобы увидеть таблицу, включи JavaScript в браузере.</p></noscript>
+      <div class="scroller" id="scroller" tabindex="0" role="region" aria-label="Таблица элементов, листается вбок" hidden>
+        <div class="table" id="table"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="legend-title">
+      <h2 id="legend-title">Что значат цвета</h2>
+      <ul class="legend" id="legend"></ul>
+    </section>
+  </main>
+
+  <footer>Число в скобках, например [294], стоит у элементов, которые сами распадаются. Это примерный вес одного из их самых «долгоживущих» атомов.</footer>
+
+  <dialog id="card" class="card" aria-labelledby="card-name">
+    <div class="card-inner">
+      <button class="card-close" id="card-close" type="button" aria-label="Закрыть карточку">×</button>
+      <div class="card-head">
+        <span class="card-symbol" id="card-symbol"></span>
+        <div>
+          <p class="card-number" id="card-number"></p>
+          <h2 id="card-name"></h2>
+        </div>
+      </div>
+      <p class="card-fact" id="card-fact"></p>
+      <dl class="card-data" id="card-data"></dl>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
