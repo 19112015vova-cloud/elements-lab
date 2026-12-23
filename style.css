@@ -134,6 +134,11 @@ main > section { margin-top: 44px; }
 
 footer { margin-top: 44px; padding-bottom: 40px; color: var(--muted); font-size: 15px; }
 
+/* Рассказ о Менделееве */
+.story p { max-width: 70ch; margin: 6px 0 0; }
+.story h2 + p { margin-top: 12px; }
+.story h3 { margin: 18px 0 0; font-size: 1.05rem; color: var(--accent); }
+
 /* Карточка */
 .card {
   width: min(500px, calc(100vw - 32px));
