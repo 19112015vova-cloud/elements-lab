@@ -151,7 +151,13 @@ footer { margin-top: 44px; padding-bottom: 40px; color: var(--muted); font-size:
 .card-symbol { flex: none; width: 88px; height: 88px; display: grid; place-items: center; border-radius: 16px; background: var(--c); color: var(--ink); font-size: 2.5rem; font-weight: 800; }
 .card-head h2 { font-size: 1.7rem; overflow-wrap: anywhere; }
 .card-number { margin: 0; color: var(--muted); }
-.card-fact { margin: 18px 0; font-size: 1.12rem; }
+.card-story { margin-top: 20px; }
+.card-story h3 { margin: 0; font-size: 1rem; color: var(--c); }
+.card-story p { margin: 2px 0 14px; font-size: 1.12rem; }
+.card-words { margin: 4px 0 20px; padding: 12px 14px; border-radius: 12px; background: var(--bg); font-size: 15px; line-height: 1.45; }
+.card-words p { margin: 0; }
+.card-words p + p { margin-top: 8px; }
+.card-data-title { margin: 6px 0 10px; font-size: 1rem; }
 .card-data { margin: 0; }
 .card-data > div { padding: 10px 0; border-top: 1px solid var(--line); }
 .card-data dt { color: var(--muted); font-size: 15px; }

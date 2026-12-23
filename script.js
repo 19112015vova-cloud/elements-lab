@@ -21,6 +21,15 @@ const SERIES = [
   { type: 'актиноид', title: 'Актиноиды', range: '89–103', first: 89, period: 7, row: 11 },
 ];
 
+// Словарик: если трудное слово есть в рассказе, карточка его объяснит
+const WORDS = [
+  [/радиоактивн/i, 'Радиоактивный', 'сам понемногу распадается и испускает невидимые лучи. Они могут быть опасны.'],
+  [/сплав/i, 'Сплав', 'смесь металлов, которые расплавили вместе.'],
+  [/реактор/i, 'Атомный реактор', 'огромная «печка», где тепло получают из атомов, а не из огня.'],
+  [/соединени/i, 'Соединение', 'вещество, в котором атомы разных элементов крепко сцеплены, как детальки конструктора.'],
+  [/сверхтяжёл/i, 'Сверхтяжёлый', 'его атомы одни из самых тяжёлых на свете, поэтому они быстро разваливаются.'],
+];
+
 const $ = (id) => document.getElementById(id);
 const card = $('card');
 
@@ -104,7 +113,22 @@ function openCard(element) {
   $('card-symbol').textContent = element.symbol;
   $('card-number').textContent = `Элемент № ${element.number}`;
   $('card-name').textContent = element.name;
-  $('card-fact').textContent = element.fact;
+
+  const story = [
+    ['Что это?', element.what],
+    ['Где встречается?', element.where],
+    ['Удивительно!', element.wow],
+  ];
+  $('card-story').replaceChildren(...story.flatMap(([title, text]) => [make('h3', '', title), make('p', '', text)]));
+
+  const allText = story.map(([, text]) => text).join(' ');
+  const words = WORDS.filter(([pattern]) => pattern.test(allText));
+  $('card-words').hidden = words.length === 0;
+  $('card-words').replaceChildren(...words.map(([, word, meaning]) => {
+    const line = make('p');
+    line.append(make('b', '', word), ` — ${meaning}`);
+    return line;
+  }));
 
   const rows = [
     ['Тип', element.type, type.hint],
@@ -137,7 +161,7 @@ card.addEventListener('close', () => document.body.classList.remove('locked'));
 async function start() {
   drawLegend();
   try {
-    const response = await fetch('data/elements.json');
+    const response = await fetch('data/elements.json?v=2');
     if (!response.ok) throw new Error(`Ошибка ${response.status}`);
     drawTable(await response.json());
     $('status').hidden = true;
